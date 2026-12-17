@@ -1,0 +1,21 @@
+{
+  "name": "cloudy-calculator-web",
+  "version": "1.0.0",
+  "description": "An offline-capable scientific calculator.",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node test.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "mathjs": "15.3.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "playwright": "1.66.0"
+  },
+  "private": true
+}

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Cloudy Calculator",
+  "version": "1.0.0",
+  "description": "Cloudy Calculator in your toolbar, hosted on GitHub Pages.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtMp9CvqHofYhpWD5hyvYbK8MRCaZYIy45vJYsibsFifHvOkCU8JGfM2+uJkhkVbwMVZeYqhl2sx0a8LPLmt45J6HyCfo7SuqmeXXG3SJCsDHUQ3tbiMgjVkpUuI3eFO7ZhdVpVxjVgNmAjufUMIzRtdVJZSD0VNMNyvRwRTz/ABL7c98yXkLPXZpHioINJu0yxwh81QXJBub1H36OLxLG4plavapuohwAvLBV2mtG1ReBRNNAOtJjVzITYrytqGW8uiHqCbu43TNrDT8FQmluBM4fIWSELLemGjYCyNdEZvcpW7w3kAxqoFr4A3g13LBQzcAHEbHX+QRPBYfCDhG4QIDAQAB",
+  "icons": {
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cloudy Calculator"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; frame-src https://bwrobinett.github.io; object-src 'none'"
+  }
+}

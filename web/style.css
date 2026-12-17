@@ -1,0 +1,92 @@
+/* Cloudy Calculator classic styles adapted from Brent Weston Robinett, 2009–2012 (MIT). */
+*{box-sizing:border-box}
+:root{font:16px Times,"Times New Roman",serif;color:#123272;background:white;color-scheme:light}
+html{overflow:hidden;overscroll-behavior:none}
+body{position:fixed;left:0;right:0;top:var(--top,0px);margin:0;overflow:hidden;height:var(--vh,100dvh)}
+main{display:flex;flex-direction:column;max-width:680px;height:100%;margin:auto;padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}
+button,input{background:none;border:0;font:inherit;color:inherit;padding:0;min-width:0}
+button{cursor:pointer;touch-action:manipulation}
+button:active{background:#c6d9f2}
+[hidden]{display:none!important}
+nav{font:13px Arial,sans-serif;color:#1d1ece}
+nav button{text-decoration:underline}
+#tape,.composer{border:1px solid #3e5785;box-shadow:0 0 3px black}
+#tape{background:rgba(221,234,249,.5);flex:1;min-height:0;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;padding:5px 0}
+.entry{margin:1em 25px}
+.entry button{display:block;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;line-height:1.23}
+.entry button:first-child{color:grey}
+.entry button:first-child:after{content:' ='}
+@media(hover:hover){button:hover{text-decoration:underline}}
+#older{width:100%;height:40px;font:14px Arial,sans-serif;text-decoration:underline}
+.display{margin:7px 0 0}
+.composer{position:relative;display:flex;align-items:center;background:#ddeaf9;color:#3e5785;font:16px Courier,"Courier New",monospace}
+#expression{flex:1;padding-left:14px;color:black;outline:none;height:30px}
+#back{width:44px;height:36px;display:grid;place-items:center}
+output{display:block;overflow:auto;white-space:nowrap;padding:0 6px 5px}
+output:empty{display:none}
+.error,.danger{color:#982413}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:none}
+nav button{height:44px;position:relative;white-space:nowrap}
+nav button+button::before{content:"";position:absolute;left:0;top:15px;height:14px;border-left:1px solid currentColor;opacity:.35}
+#type[aria-expanded="true"]{font-weight:bold}
+#tape{margin-top:7px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+/* Use the actual inner height after safe-area padding, even if both viewport
+   APIs shrink together. Leave room for the prompt, toolbar and history. */
+#pad{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(5,minmax(0,1fr));height:clamp(126px,min(44%,calc(100% - 218px)),360px);min-height:0;gap:5px;margin:3px 0 6px}
+#pad button{min-height:0;line-height:1}
+#pad button,#sheet button:not(.entry button){font:20px Arial,sans-serif;background:#edf4fc;border:1px solid #94aaca}
+#pad .op,#pad .equals{background:#ddeaf9}
+#pad button:active{background:#bed4f0}
+dialog{padding:0 15px 15px;background:white;color:#123272;border:1px solid #3e5785;box-shadow:0 0 4px #555;width:min(95%,450px);max-height:82dvh}
+dialog::backdrop{background:#12327244}
+.bar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:white}
+h2{font:bold 16px Courier,monospace}
+#close{font-size:24px;width:40px;height:44px}
+#sheet button:not(.entry button){font-size:16px;min-height:44px;padding:6px}
+.definition{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:8px 0}
+.definition button:first-child{text-align:left;overflow-wrap:anywhere}
+#sheet .row{display:flex;justify-content:space-between;gap:8px;margin:5px 0;width:100%;text-align:left}
+#toast{position:fixed;bottom:15%;left:5%;padding:10px;background:white;border:1px solid #3e5785;max-width:90%}
+body.typing main{padding-bottom:0}
+@media(pointer:coarse){#expression,#back{height:38px}.entry button{min-height:24px}}
+body.typing .keys #pad{gap:3px;margin-bottom:2px}
+
+@media(max-height:470px) and (min-width:600px){main.keys{display:grid;grid-template-columns:minmax(270px,1fr) 42%;grid-template-rows:1fr auto auto;column-gap:10px}.keys #pad,body.typing .keys #pad{grid-column:2;grid-row:1/4;height:auto}}
+
+/* Monochrome skin. Keep the classic layout and tap targets. */
+:root:not(.classic){
+  color-scheme:dark;
+  background:#0c0c0c;
+  color:#fff;
+  font-family:Courier,"Courier New",monospace;
+}
+:root:not(.classic) :is(nav,#older){font:13px Courier,"Courier New",monospace;color:#ccc;text-decoration:none}
+:root:not(.classic) nav button{text-decoration:none}
+:root:not(.classic) :is(#tape,dialog,#toast){box-shadow:none;border:1px solid #333;background:#050505;color:white}
+:root:not(.classic) #tape{scrollbar-color:#555 transparent}
+:root:not(.classic) .entry{margin:1.1em 14px}
+:root:not(.classic) .entry button:first-child{color:#bcbcbc}
+:root:not(.classic) .entry button:last-child{color:white;font-weight:bold}
+:root:not(.classic) .composer{background:#191919;border:1px solid #444;box-shadow:none}
+:root:not(.classic) .composer:focus-within{border-color:#888}
+:root:not(.classic) #expression{color:#d4d4d4;caret-color:white}
+:root:not(.classic) #back{color:white}
+:root:not(.classic) :is(dialog,.bar,#toast){background:#111}
+:root:not(.classic) dialog::backdrop{background:#000b}
+:root:not(.classic) :is(#pad,#sheet) button:where(:not(.entry button)){background:#1b1b1b;border-color:#303030;font-family:inherit}
+:root:not(.classic) #pad button:is(.op,.secondary,.clear,.equals){background:#303030}
+:root:not(.classic) :is(.error,.danger){color:#ffbaba}
+:root:not(.classic) button:active{background:#444!important;color:white!important}
+@media(hover:hover){:root:not(.classic) button:hover{text-decoration:underline}}
+
+/* Keep the empty prompt's insertion point visible while iOS moves the field.
+   Once there is text, the browser handles cursor position and selection. */
+.empty-caret{display:none;pointer-events:none;position:absolute;left:14px;top:50%;margin-top:-9px;width:2px;height:18px;background:currentColor}
+#expression:focus:placeholder-shown{caret-color:transparent!important}
+#expression:focus:placeholder-shown + .empty-caret{display:block}
+@media(prefers-reduced-motion:no-preference){
+  #expression:focus:placeholder-shown + .empty-caret{animation:caret-pulse 1.2s steps(1,end) .6s infinite}
+  @keyframes caret-pulse{65%{opacity:.32}}
+}
+:root:not(.classic) .empty-caret{color:white}
